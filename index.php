@@ -15,70 +15,113 @@ $totalPinjam = $conn->query("SELECT COUNT(*) as total FROM loans WHERE status='d
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Dashboard</title>
-
-    <!-- Bootstrap -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard - Perpus Smaknis</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- CSS sendiri -->
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
-<nav class="navbar navbar-dark bg-dark">
-    <div class="container-fluid">
-        <span class="navbar-brand">Dashboard Perpustakaan</span>
-        <a href="logout.php" class="btn btn-danger btn-sm">Logout</a>
-    </div>
-</nav>
+<div class="dashboard-shell">
+    <aside class="sidebar-panel">
+        <div>
+            <div class="sidebar-brand mb-4">
+                <span class="brand-mark brand-mark-sm brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" role="img" aria-label="Buku">
+                        <path d="M5 4.5C5 3.12 6.12 2 7.5 2H20v16H7.5C6.12 18 5 19.12 5 20.5V4.5Z"></path>
+                        <path d="M7.5 18H20"></path>
+                        <path d="M7.5 4H18v12H7.5"></path>
+                    </svg>
+                </span>
+                <div>
+                    <div class="brand-title h5 mb-0">Perpus Smaknis</div>
+                    <small class="muted-text">Sistem perpustakaan</small>
+                </div>
+            </div>
 
-<div class="container mt-4">
+            <div class="sidebar-section-label">Menu</div>
+            <div class="sidebar-links">
+                <a href="index.php" class="sidebar-link active">Home</a>
+                <a href="member/index.php" class="sidebar-link">Member</a>
+                <a href="buku/index.php" class="sidebar-link">Buku</a>
+                <a href="loan/index.php" class="sidebar-link">Peminjaman</a>
+            </div>
+        </div>
 
-    <div class="row">
+        <a href="auth/logout.php" class="sidebar-logout">Logout</a>
+    </aside>
 
-        <div class="col-md-4">
-            <div class="card text-white bg-success mb-3">
-                <div class="card-body">
-                    <h5>Member Aktif</h5>
-                    <h2><?= $memberAktif ?></h2>
+    <main class="dashboard-content">
+        <div class="glass-panel rounded-4 p-4 p-lg-4 mb-4">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-8">
+                    <span class="school-badge mb-3">Dashboard</span>
+                    <h1 class="display-title h2 mb-2">Perpus Smaknis</h1>
+                    <p class="muted-text mb-0">Pantau data inti dari satu halaman.</p>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-4">
-            <div class="card text-white bg-primary mb-3">
-                <div class="card-body">
-                    <h5>Total Buku</h5>
-                    <h2><?= $totalBuku ?></h2>
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="stat-card neutral-card p-3 p-lg-4">
+                    <p class="mb-1 stat-label">Anggota</p>
+                    <h2 class="display-title mb-0"><?= $memberAktif ?></h2>
+                    <small class="stat-note">Jumlah anggota</small>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat-card neutral-card p-3 p-lg-4">
+                    <p class="mb-1 stat-label">Buku</p>
+                    <h2 class="display-title mb-0"><?= $totalBuku ?></h2>
+                    <small class="stat-note">Total koleksi</small>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat-card neutral-card p-3 p-lg-4">
+                    <p class="mb-1 stat-label">Dipinjam</p>
+                    <h2 class="display-title mb-0"><?= $totalPinjam ?></h2>
+                    <small class="stat-note">Jumlah pinjaman</small>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-4">
-            <div class="card text-white bg-warning mb-3">
-                <div class="card-body">
-                    <h5>Dipinjam</h5>
-                    <h2><?= $totalPinjam ?></h2>
+        <div class="glass-panel rounded-4 p-4 p-lg-4">
+            <span class="school-badge mb-3">Catatan</span>
+            <h3 class="page-title mb-1">Akses utama</h3>
+            <p class="muted-text mb-4">Gunakan sidebar untuk berpindah antar modul.</p>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <a href="member/index.php" class="feature-link simple-link">
+                        <div>
+                            <div class="fw-bold mb-1">Kelola Anggota</div>
+                        </div>
+                        <span class="link-arrow">Buka</span>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="buku/index.php" class="feature-link simple-link">
+                        <div>
+                            <div class="fw-bold mb-1">Kelola Buku</div>
+                        </div>
+                        <span class="link-arrow">Buka</span>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="loan/index.php" class="feature-link simple-link">
+                        <div>
+                            <div class="fw-bold mb-1">Kelola Peminjaman</div>
+                        </div>
+                        <span class="link-arrow">Buka</span>
+                    </a>
                 </div>
             </div>
         </div>
-
-    </div>
-
-    <hr>
-
-    <div class="row text-center">
-        <div class="col-md-4">
-            <a href="member/index.php" class="btn btn-outline-dark w-100">Kelola Member</a>
-        </div>
-        <div class="col-md-4">
-            <a href="buku/index.php" class="btn btn-outline-dark w-100">Kelola Buku</a>
-        </div>
-        <div class="col-md-4">
-            <a href="loan/index.php" class="btn btn-outline-dark w-100">Kelola Peminjaman</a>
-        </div>
-    </div>
-
+    </main>
 </div>
 
 <script src="assets/js/script.js"></script>

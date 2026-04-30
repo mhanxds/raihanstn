@@ -1,11 +1,297 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap');
+
+:root {
+    --school-navy: #0f172a;
+    --school-blue: #2563eb;
+    --school-cyan: #0ea5e9;
+    --school-amber: #f59e0b;
+    --school-surface: rgba(255, 255, 255, 0.96);
+    --school-border: rgba(148, 163, 184, 0.16);
+    --school-text: #0f172a;
+    --school-muted: #64748b;
+    --page-bg: #f6f8fc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
+    font-family: 'Inter', sans-serif;
+    color: var(--school-text);
+    background: var(--page-bg);
+    min-height: 100vh;
 }
 
-.card {
-    border-radius: 10px;
+a {
+    text-decoration: none;
 }
 
-h2 {
-    font-weight: bold;
+.brand-title,
+.display-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.glass-panel {
+    background: var(--school-surface);
+    border: 1px solid var(--school-border);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+}
+
+.page-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.soft-card {
+    border: 1px solid var(--school-border);
+    border-radius: 24px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);
+}
+
+.stat-card {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 24px;
+    background: #fff;
+    min-height: 132px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);
+}
+
+.neutral-card {
+    border-color: var(--school-border);
+    background: #fff;
+    color: var(--school-text);
+}
+
+.stat-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    opacity: 0.92;
+}
+
+.stat-note {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.82rem;
+    opacity: 0.8;
+}
+
+.brand-mark {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--school-blue), var(--school-cyan));
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+.brand-icon svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.brand-mark-sm {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    font-size: 0.9rem;
+}
+
+.school-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.5rem 0.85rem;
+    background: rgba(37, 99, 235, 0.09);
+    color: var(--school-blue);
+    font-weight: 700;
+    font-size: 0.82rem;
+}
+
+.feature-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 1rem 1.1rem;
+    border-radius: 18px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    background: #fff;
+    text-decoration: none;
+    color: var(--school-text);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.feature-link:hover {
+    transform: translateY(-2px);
+    border-color: rgba(37, 99, 235, 0.25);
+    box-shadow: 0 12px 24px rgba(37, 99, 235, 0.08);
+}
+
+.simple-link {
+    gap: 1rem;
+}
+
+.login-illust {
+    display: none;
+}
+
+.login-glass {
+    border-radius: 30px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 16px 42px rgba(15, 23, 42, 0.07);
+}
+
+.input-float {
+    border-radius: 14px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    padding: 0.9rem 1rem;
+}
+
+.input-float:focus {
+    border-color: rgba(37, 99, 235, 0.5);
+    box-shadow: 0 0 0 0.25rem rgba(37, 99, 235, 0.12);
+}
+
+.btn-school {
+    border: 0;
+    border-radius: 14px;
+    padding: 0.9rem 1.15rem;
+    background: linear-gradient(135deg, var(--school-blue), var(--school-cyan));
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.16);
+}
+
+.muted-text {
+    color: var(--school-muted);
+}
+
+.mini-summary {
+    border: 1px solid var(--school-border);
+    border-radius: 20px;
+    background: #fff;
+    padding: 1rem 1.1rem;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+}
+
+.link-arrow {
+    color: var(--school-blue);
+    font-weight: 700;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.dashboard-shell {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.sidebar-panel {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 1.5rem 1.25rem;
+    border-right: 1px solid var(--school-border);
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.sidebar-section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--school-muted);
+    margin-bottom: 0.75rem;
+}
+
+.sidebar-links {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.sidebar-link,
+.sidebar-logout {
+    display: block;
+    padding: 0.85rem 1rem;
+    border-radius: 14px;
+    color: var(--school-text);
+    border: 1px solid transparent;
+    background: transparent;
+    font-weight: 600;
+}
+
+.sidebar-link:hover,
+.sidebar-logout:hover {
+    background: #fff;
+    border-color: var(--school-border);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
+}
+
+.sidebar-link.active {
+    background: rgba(37, 99, 235, 0.08);
+    color: var(--school-blue);
+    border-color: rgba(37, 99, 235, 0.12);
+}
+
+.sidebar-logout {
+    border-color: var(--school-border);
+    text-align: center;
+    background: #fff;
+}
+
+.dashboard-content {
+    padding: 1.5rem;
+}
+
+@media (max-width: 991.98px) {
+    .brand-mark {
+        width: 52px;
+        height: 52px;
+    }
+
+    .brand-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .dashboard-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar-panel {
+        position: static;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--school-border);
+    }
+
+    .dashboard-content {
+        padding: 1rem;
+    }
 }
