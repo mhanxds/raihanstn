@@ -294,4 +294,43 @@ a {
     .dashboard-content {
         padding: 1rem;
     }
+    /* =========================
+   FORM BUKU
+========================= */
+
+.form-label {
+    color: var(--school-text);
 }
+
+.form-control {
+    border-radius: 14px;
+}
+
+.form-control::placeholder {
+    color: #94a3b8;
+}
+
+.btn-light {
+    border-radius: 14px;
+    border: 1px solid var(--school-border);
+}
+/* =========================
+   BUTTON DELETE
+========================= */
+
+.btn-danger {
+    border: 0;
+    border-radius: 12px;
+    padding: 0.45rem 0.8rem;
+    font-weight: 600;
+}
+}
+.table td {
+    vertical-align: middle;
+}
+
+.btn-sm {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+}
+
