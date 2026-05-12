@@ -1,18 +1,38 @@
 <?php
+session_start();
 include __DIR__ . '/../koneksi.php';
 
 if (isset($_POST['login'])) {
-    $username = $_POST['username'];
-    $password = ($_POST['password']);
+    $username = trim($_POST['username'] ?? '');
+    $password = $_POST['password'] ?? '';
 
-    $query = $conn->query("SELECT username, password FROM users WHERE username='$username' AND password='$password'");
-    
-    if ($query->num_rows > 0) {
-        $_SESSION['login'] = true;
-        header("Location: ../index.php");
-        exit;
+    if (empty($username) || empty($password)) {
+        $error = "Username dan password harus diisi!";
     } else {
-        $error = "Login gagal!";
+        // Gunakan prepared statement untuk keamanan
+        $stmt = $conn->prepare("SELECT id, username, password, role FROM users WHERE username = ?");
+        $stmt->bind_param("s", $username);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        
+        if ($result->num_rows > 0) {
+            $user = $result->fetch_assoc();
+            
+            // Verifikasi password dengan password_hash/password_verify
+            if (password_verify($password, $user['password'])) {
+                $_SESSION['login'] = true;
+                $_SESSION['user_id'] = $user['id'];
+                $_SESSION['username'] = $user['username'];
+                $_SESSION['role'] = $user['role'];
+                header("Location: ../index.php");
+                exit;
+            } else {
+                $error = "Username atau password salah!";
+            }
+        } else {
+            $error = "Username atau password salah!";
+        }
+        $stmt->close();
     }
 }
 ?>
@@ -49,11 +69,27 @@ if (isset($_POST['login'])) {
                 <form method="POST" class="vstack gap-3">
                     <div>
                         <label class="form-label fw-semibold">Username</label>
-                        <input type="text" name="username" class="form-control input-float" placeholder="Masukkan username" required>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-end-0">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                            </span>
+                            <input type="text" name="username" class="form-control input-float border-start-0" placeholder="Masukkan username" required>
+                        </div>
                     </div>
                     <div>
                         <label class="form-label fw-semibold">Password</label>
-                        <input type="password" name="password" class="form-control input-float" placeholder="Masukkan password" required>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-end-0">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                            </span>
+                            <input type="password" name="password" class="form-control input-float border-start-0" placeholder="Masukkan password" required>
+                        </div>
                     </div>
                     <button name="login" class="btn btn-school text-white fw-semibold w-100">Masuk</button>
                 </form>

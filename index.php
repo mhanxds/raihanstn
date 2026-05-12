@@ -1,4 +1,5 @@
 <?php
+session_start();
 include 'koneksi.php';
 
 if (!isset($_SESSION['login'])) {
@@ -7,7 +8,7 @@ if (!isset($_SESSION['login'])) {
 }
 
 // hitung data
-$memberAktif = $conn->query("SELECT COUNT(*) as total FROM members WHERE status='aktif'")->fetch_assoc()['total'];
+$memberAktif = $conn->query("SELECT COUNT(*) as total FROM members")->fetch_assoc()['total'];
 $totalBuku = $conn->query("SELECT COUNT(*) as total FROM books")->fetch_assoc()['total'];
 $totalPinjam = $conn->query("SELECT COUNT(*) as total FROM loans WHERE status='dipinjam'")->fetch_assoc()['total'];
 ?>
@@ -53,16 +54,6 @@ $totalPinjam = $conn->query("SELECT COUNT(*) as total FROM loans WHERE status='d
     </aside>
 
     <main class="dashboard-content">
-        <div class="glass-panel rounded-4 p-4 p-lg-4 mb-4">
-            <div class="row align-items-center g-3">
-                <div class="col-lg-8">
-                    <span class="school-badge mb-3">Dashboard</span>
-                    <h1 class="display-title h2 mb-2">Perpus Smaknis</h1>
-                    <p class="muted-text mb-0">Pantau data inti dari satu halaman.</p>
-                </div>
-            </div>
-        </div>
-
         <div class="row g-3 mb-4">
             <div class="col-md-4">
                 <div class="stat-card neutral-card p-3 p-lg-4">

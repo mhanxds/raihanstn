@@ -1,4 +1,5 @@
 <?php
+session_start();
 include '../koneksi.php';
 
 if (!isset($_SESSION['login'])) {
@@ -6,30 +7,45 @@ if (!isset($_SESSION['login'])) {
     exit;
 }
 
-// ambil data berdasarkan id
-$id = $_GET['id'];
-$data = $conn->query("SELECT * FROM books WHERE id='$id'")->fetch_assoc();
+$id = intval($_GET['id'] ?? 0);
 
-// update data
+// Ambil data berdasarkan id dengan prepared statement
+$stmt = $conn->prepare("SELECT id, category_id, judul, penulis, penerbit, tahun_terbit, isbn, stok FROM books WHERE id = ?");
+$stmt->bind_param("i", $id);
+$stmt->execute();
+$result = $stmt->get_result();
+$data = $result->fetch_assoc();
+$stmt->close();
+
+if (!$data) {
+    header("Location: index.php");
+    exit;
+}
+
+// Update data
 if (isset($_POST['submit'])) {
+    $category_id = !empty($_POST['category_id']) ? intval($_POST['category_id']) : null;
+    $judul = trim($_POST['judul'] ?? '');
+    $penulis = trim($_POST['penulis'] ?? '');
+    $penerbit = trim($_POST['penerbit'] ?? '');
+    $tahun_terbit = !empty($_POST['tahun_terbit']) ? trim($_POST['tahun_terbit']) : null;
+    $isbn = trim($_POST['isbn'] ?? '');
+    $stok = intval($_POST['stok'] ?? 0);
 
-    $judul = $_POST['judul'];
-    $penulis = $_POST['penulis'];
-    $penerbit = $_POST['penerbit'];
-    $tahun = $_POST['tahun'];
-
-    $query = $conn->query("
-        UPDATE books SET
-        judul='$judul',
-        penulis='$penulis',
-        penerbit='$penerbit',
-        tahun_terbit='$tahun'
-        WHERE id='$id'
-    ");
-
-    if ($query) {
-        header("Location: index.php");
-        exit;
+    if (empty($judul)) {
+        $error = "Judul buku harus diisi!";
+    } else {
+        // Update dengan prepared statement
+        $stmt = $conn->prepare("UPDATE books SET category_id = ?, judul = ?, penulis = ?, penerbit = ?, tahun_terbit = ?, isbn = ?, stok = ? WHERE id = ?");
+        $stmt->bind_param("issssiii", $category_id, $judul, $penulis, $penerbit, $tahun_terbit, $isbn, $stok, $id);
+        
+        if ($stmt->execute()) {
+            header("Location: index.php");
+            exit;
+        } else {
+            $error = "Gagal update buku: " . $stmt->error;
+        }
+        $stmt->close();
     }
 }
 ?>
@@ -39,7 +55,7 @@ if (isset($_POST['submit'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Buku - Perpus Smaknis</title>
+    <title>Edit Buku | Perpus Smaknis</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -91,14 +107,6 @@ if (isset($_POST['submit'])) {
 
             <div class="d-flex align-items-center gap-3">
 
-                <div class="brand-mark brand-icon">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M5 4.5C5 3.12 6.12 2 7.5 2H20v16H7.5C6.12 18 5 19.12 5 20.5V4.5Z"></path>
-                        <path d="M7.5 18H20"></path>
-                        <path d="M7.5 4H18v12H7.5"></path>
-                    </svg>
-                </div>
-
                 <div>
                     <span class="school-badge mb-2">Buku</span>
                     <h1 class="page-title mb-1">Edit Buku</h1>
@@ -112,30 +120,51 @@ if (isset($_POST['submit'])) {
         <!-- FORM -->
         <div class="glass-panel rounded-4 p-4">
 
+            <?php if(isset($error)) echo "<div class='alert alert-danger border-0 mb-3'>" . htmlspecialchars($error) . "</div>"; ?>
+
             <form method="POST">
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Kategori</label>
+                    <select name="category_id" class="form-select input-float" id="categorySelect">
+                        <option value="">-- Pilih Kategori --</option>
+                    </select>
+                </div>
 
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Judul Buku</label>
                     <input type="text" name="judul" class="form-control input-float"
-                        value="<?= $data['judul'] ?>" required>
+                        value="<?= htmlspecialchars($data['judul']) ?>" required>
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Penulis</label>
                     <input type="text" name="penulis" class="form-control input-float"
-                        value="<?= $data['penulis'] ?>" required>
+                        value="<?= htmlspecialchars($data['penulis']) ?>">
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Penerbit</label>
                     <input type="text" name="penerbit" class="form-control input-float"
-                        value="<?= $data['penerbit'] ?>" required>
+                        value="<?= htmlspecialchars($data['penerbit']) ?>">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Tahun Terbit</label>
+                    <input type="number" name="tahun_terbit" class="form-control input-float"
+                        value="<?= $data['tahun_terbit'] ?>" min="1900" max="2099">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">ISBN</label>
+                    <input type="text" name="isbn" class="form-control input-float"
+                        value="<?= htmlspecialchars($data['isbn']) ?>">
                 </div>
 
                 <div class="mb-4">
-                    <label class="form-label fw-semibold">Tahun Terbit</label>
-                    <input type="number" name="tahun" class="form-control input-float"
-                        value="<?= $data['tahun_terbit'] ?>" required>
+                    <label class="form-label fw-semibold">Stok</label>
+                    <input type="number" name="stok" class="form-control input-float"
+                        value="<?= $data['stok'] ?>" min="0">
                 </div>
 
                 <button type="submit" name="submit" class="btn btn-school text-white">
@@ -156,3 +185,43 @@ if (isset($_POST['submit'])) {
 
 </body>
 </html>
+
+<script>
+// Load categories saat halaman dimuat
+document.addEventListener('DOMContentLoaded', function() {
+    loadCategories(<?= json_encode($data['category_id']) ?>);
+});
+
+function loadCategories(selectedId = null) {
+    const formData = new FormData();
+    formData.append('action', 'load_categories');
+
+    fetch('../buku/add_category.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success && data.data) {
+            const selectElement = document.getElementById('categorySelect');
+            
+            // Clear existing options except the first one
+            while (selectElement.options.length > 1) {
+                selectElement.remove(1);
+            }
+            
+            // Add all categories
+            data.data.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category.id;
+                option.textContent = category.nama;
+                if (selectedId && category.id === parseInt(selectedId)) {
+                    option.selected = true;
+                }
+                selectElement.appendChild(option);
+            });
+        }
+    })
+    .catch(error => console.error('Error loading categories:', error));
+}
+</script>
