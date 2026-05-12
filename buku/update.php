@@ -88,7 +88,7 @@ if (isset($_POST['submit'])) {
             </div>
 
             <div class="sidebar-links">
-                <a href="../index.php" class="sidebar-link">Home</a>
+                <a href="../index.php" class="sidebar-link">Dashboard</a>
                 <a href="../member/index.php" class="sidebar-link">Member</a>
                 <a href="index.php" class="sidebar-link active">Buku</a>
                 <a href="../loan/index.php" class="sidebar-link">Peminjaman</a>
@@ -183,45 +183,13 @@ if (isset($_POST['submit'])) {
 
 </div>
 
+<script src="../assets/js/script.js"></script>
+<script>
+    // Load categories dengan selectedId untuk update form
+    document.addEventListener('DOMContentLoaded', function() {
+        const selectedId = <?= json_encode($data['category_id']) ?>;
+        loadCategories(selectedId);
+    });
+</script>
 </body>
 </html>
-
-<script>
-// Load categories saat halaman dimuat
-document.addEventListener('DOMContentLoaded', function() {
-    loadCategories(<?= json_encode($data['category_id']) ?>);
-});
-
-function loadCategories(selectedId = null) {
-    const formData = new FormData();
-    formData.append('action', 'load_categories');
-
-    fetch('../buku/add_category.php', {
-        method: 'POST',
-        body: formData
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success && data.data) {
-            const selectElement = document.getElementById('categorySelect');
-            
-            // Clear existing options except the first one
-            while (selectElement.options.length > 1) {
-                selectElement.remove(1);
-            }
-            
-            // Add all categories
-            data.data.forEach(category => {
-                const option = document.createElement('option');
-                option.value = category.id;
-                option.textContent = category.nama;
-                if (selectedId && category.id === parseInt(selectedId)) {
-                    option.selected = true;
-                }
-                selectElement.appendChild(option);
-            });
-        }
-    })
-    .catch(error => console.error('Error loading categories:', error));
-}
-</script>

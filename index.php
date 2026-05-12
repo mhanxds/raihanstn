@@ -43,7 +43,7 @@ $totalPinjam = $conn->query("SELECT COUNT(*) as total FROM loans WHERE status='d
 
             <div class="sidebar-section-label">Menu</div>
             <div class="sidebar-links">
-                <a href="index.php" class="sidebar-link active">Home</a>
+                <a href="index.php" class="sidebar-link active">Dashboard</a>
                 <a href="member/index.php" class="sidebar-link">Member</a>
                 <a href="buku/index.php" class="sidebar-link">Buku</a>
                 <a href="loan/index.php" class="sidebar-link">Peminjaman</a>
@@ -54,6 +54,12 @@ $totalPinjam = $conn->query("SELECT COUNT(*) as total FROM loans WHERE status='d
     </aside>
 
     <main class="dashboard-content">
+        <div class="glass-panel rounded-4 p-4 p-lg-4 mb-4">
+            <span class="school-badge mb-2" style="display: inline-block;">Member</span>
+            <h2 class="page-title mb-2">Dashboard</h2>
+            <p class="muted-text">Kelola perpustakaan dengan mudah dan efisien melalui sistem ini</p>
+        </div>
+
         <div class="row g-3 mb-4">
             <div class="col-md-4">
                 <div class="stat-card neutral-card p-3 p-lg-4">
@@ -76,39 +82,6 @@ $totalPinjam = $conn->query("SELECT COUNT(*) as total FROM loans WHERE status='d
                     <p class="mb-1 stat-label">Dipinjam</p>
                     <h2 class="display-title mb-0"><?= $totalPinjam ?></h2>
                     <small class="stat-note">Jumlah pinjaman</small>
-                </div>
-            </div>
-        </div>
-
-        <div class="glass-panel rounded-4 p-4 p-lg-4">
-            <span class="school-badge mb-3">Catatan</span>
-            <h3 class="page-title mb-1">Akses utama</h3>
-            <p class="muted-text mb-4">Gunakan sidebar untuk berpindah antar modul.</p>
-
-            <div class="row g-3">
-                <div class="col-md-4">
-                    <a href="member/index.php" class="feature-link simple-link">
-                        <div>
-                            <div class="fw-bold mb-1">Kelola Anggota</div>
-                        </div>
-                        <span class="link-arrow">Buka</span>
-                    </a>
-                </div>
-                <div class="col-md-4">
-                    <a href="buku/index.php" class="feature-link simple-link">
-                        <div>
-                            <div class="fw-bold mb-1">Kelola Buku</div>
-                        </div>
-                        <span class="link-arrow">Buka</span>
-                    </a>
-                </div>
-                <div class="col-md-4">
-                    <a href="loan/index.php" class="feature-link simple-link">
-                        <div>
-                            <div class="fw-bold mb-1">Kelola Peminjaman</div>
-                        </div>
-                        <span class="link-arrow">Buka</span>
-                    </a>
                 </div>
             </div>
         </div>

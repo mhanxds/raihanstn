@@ -64,7 +64,7 @@ if (isset($_POST['submit'])) {
             </div>
 
             <div class="sidebar-links">
-                <a href="../index.php" class="sidebar-link">Home</a>
+                <a href="../index.php" class="sidebar-link">Dashboard</a>
                 <a href="../member/index.php" class="sidebar-link active">Member</a>
                 <a href="../buku/index.php" class="sidebar-link">Buku</a>
                 <a href="../loan/index.php" class="sidebar-link">Peminjaman</a>

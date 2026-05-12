@@ -353,3 +353,314 @@ a {
     font-size: 0.8rem;
 }
 
+/* =========================
+   FLOATING FORM
+========================= */
+
+.btn-add-category {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 2px solid var(--school-blue);
+    background: white;
+    color: var(--school-blue);
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.btn-add-category:hover {
+    background: var(--school-blue);
+    color: white;
+    transform: scale(1.05);
+}
+
+.floating-form-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.floating-form-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.floating-form {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.90) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--school-border);
+    border-radius: 16px;
+    box-shadow: 0 16px 64px rgba(0, 0, 0, 0.15), 0 0 1px rgba(0, 0, 0, 0.1);
+    padding: 32px;
+    color: var(--school-text);
+    width: 90%;
+    max-width: 420px;
+    transform: scale(0.95) translateY(20px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.floating-form-overlay.active .floating-form {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+.floating-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #f0f2f5;
+}
+
+.floating-form-title {
+    font-weight: 700;
+    margin: 0;
+    font-size: 18px;
+    background: linear-gradient(135deg, var(--school-blue) 0%, var(--school-cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.floating-form-close {
+    background: none;
+    border: none;
+    color: var(--school-muted);
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    border-radius: 6px;
+}
+
+.floating-form-close:hover {
+    background: #f0f2f5;
+    color: var(--school-text);
+}
+
+.floating-form input,
+.floating-form textarea {
+    background: rgba(37, 99, 235, 0.03) !important;
+    border: 1px solid #e8ebf0 !important;
+    color: var(--school-text) !important;
+    margin-bottom: 14px;
+    border-radius: 8px !important;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.floating-form input::placeholder,
+.floating-form textarea::placeholder {
+    color: var(--school-muted);
+}
+
+.floating-form input:focus,
+.floating-form textarea:focus {
+    border: 1px solid var(--school-blue) !important;
+    background: white !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1) !important;
+    outline: none;
+}
+
+.floating-form .btn-submit {
+    background: linear-gradient(135deg, var(--school-blue) 0%, var(--school-cyan) 100%);
+    color: white;
+    font-weight: 600;
+    width: 100%;
+    border: none;
+    padding: 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.floating-form .btn-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.3);
+}
+
+.floating-form .btn-submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.floating-form .message {
+    padding: 11px 14px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    font-size: 13px;
+}
+
+.floating-form .message.success {
+    background: rgba(76, 175, 80, 0.1);
+    border-left: 3px solid #4caf50;
+    color: #2e7d32;
+}
+
+.floating-form .message.error {
+    background: rgba(244, 67, 54, 0.1);
+    border-left: 3px solid #f44336;
+    color: #c62828;
+}
+
+@media (max-width: 480px) {
+    .floating-form {
+        width: 95%;
+        padding: 24px;
+    }
+
+    .floating-form-title {
+        font-size: 16px;
+    }
+
+    .btn-add-category {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+}
+
+/* =========================
+   CUSTOM CONFIRMATION MODAL
+========================= */
+
+.confirm-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.confirm-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.confirm-modal {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
+    padding: 28px;
+    max-width: 380px;
+    width: 90%;
+    transform: scale(0.92) translateY(30px);
+    opacity: 0;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.confirm-overlay.active .confirm-modal {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+.confirm-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--school-text);
+    margin-bottom: 10px;
+    margin-top: 0;
+}
+
+.confirm-message {
+    font-size: 14px;
+    color: var(--school-muted);
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.confirm-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.confirm-actions .btn {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.15s;
+    min-width: 90px;
+}
+
+.confirm-actions .btn-cancel {
+    background: #f0f2f5;
+    color: var(--school-muted);
+    border: 1px solid #e0e0e0;
+}
+
+.confirm-actions .btn-cancel:hover {
+    background: #e8ecf1;
+    border-color: #d0d5dd;
+}
+
+.confirm-actions .btn-cancel:active {
+    background: #dce1e8;
+}
+
+.confirm-actions .btn-confirm {
+    background: #ef4444;
+    color: white;
+    border: 1px solid #dc2626;
+}
+
+.confirm-actions .btn-confirm:hover {
+    background: #dc2626;
+}
+
+.confirm-actions .btn-confirm:active {
+    background: #b91c1c;
+}
+
+@media (max-width: 480px) {
+    .confirm-modal {
+        width: 95%;
+        padding: 24px;
+    }
+
+    .confirm-actions {
+        flex-direction: column;
+    }
+
+    .confirm-actions .btn {
+        width: 100%;
+    }
+}

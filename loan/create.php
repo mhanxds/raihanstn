@@ -115,7 +115,7 @@ if (isset($_POST['submit'])) {
 
             <div class="sidebar-section-label">Menu</div>
             <div class="sidebar-links">
-                <a href="../index.php" class="sidebar-link">Home</a>
+                <a href="../index.php" class="sidebar-link">Dashboard</a>
                 <a href="../member/index.php" class="sidebar-link">Member</a>
                 <a href="../buku/index.php" class="sidebar-link">Buku</a>
                 <a href="../loan/index.php" class="sidebar-link active">Peminjaman</a>

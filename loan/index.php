@@ -68,7 +68,7 @@ if (!$data) {
 
             <div class="sidebar-section-label">Menu</div>
             <div class="sidebar-links">
-                <a href="../index.php" class="sidebar-link">Home</a>
+                <a href="../index.php" class="sidebar-link">Dashboard</a>
                 <a href="../member/index.php" class="sidebar-link">Member</a>
                 <a href="../buku/index.php" class="sidebar-link">Buku</a>
                 <a href="../loan/index.php" class="sidebar-link active">Peminjaman</a>
@@ -157,11 +157,11 @@ if (!$data) {
 
                                 <!-- KEMBALI (hanya muncul jika status dipinjam) -->
                                 <?php if($row['status'] == 'dipinjam'): ?>
-                                <a href="return_loan.php?id=<?= $row['id'] ?>" 
+                                <a href="#" 
                                    class="btn bg-success text-white btn-sm"
                                    style="border-radius: 8px; padding: 8px 10px; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;"
                                    title="Kembalikan Buku"
-                                   onclick="return confirm('Yakin buku ini dikembalikan?')">
+                                   onclick="showConfirmDialog('Yakin buku ini dikembalikan?', function() { window.location.href = 'return_loan.php?id=<?= $row['id'] ?>'; }); return false;">
                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                        <path d="M3 7v6h6"></path>
                                        <path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"></path>
@@ -170,11 +170,11 @@ if (!$data) {
                                 <?php endif; ?>
 
                                 <!-- HAPUS -->
-                                <a href="delete.php?id=<?= $row['id'] ?>" 
+                                <a href="#" 
                                    class="btn btn-danger btn-sm"
                                    style="border-radius: 8px; padding: 8px 10px; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;"
                                    title="Hapus"
-                                   onclick="return confirm('Yakin ingin menghapus peminjaman ini?')">
+                                   onclick="showConfirmDialog('Yakin ingin menghapus peminjaman ini?', function() { window.location.href = 'delete.php?id=<?= $row['id'] ?>'; }); return false;">
                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                        <polyline points="3 6 5 6 21 6"></polyline>
                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
@@ -200,5 +200,19 @@ if (!$data) {
     </main>
 
 </div>
+
+<!-- Confirmation Modal -->
+<div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-modal">
+        <h3 class="confirm-title">Konfirmasi</h3>
+        <p class="confirm-message" id="confirmMessage"></p>
+        <div class="confirm-actions">
+            <button class="btn btn-cancel" onclick="closeConfirmDialog()">Batal</button>
+            <button class="btn btn-confirm" id="confirmBtn" onclick="confirmAction()">Ya, Lanjutkan</button>
+        </div>
+    </div>
+</div>
+
+<script src="../assets/js/script.js"></script>
 </body>
 </html>
