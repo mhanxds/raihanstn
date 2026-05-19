@@ -12,19 +12,21 @@ if (isset($_POST['submit'])) {
     $judul = trim($_POST['judul'] ?? '');
     $penulis = trim($_POST['penulis'] ?? '');
     $penerbit = trim($_POST['penerbit'] ?? '');
-    $tahun_terbit = !empty($_POST['tahun_terbit']) ? trim($_POST['tahun_terbit']) : null;
+    $tahun_terbit = !empty($_POST['tahun_terbit']) ? intval($_POST['tahun_terbit']) : null;
     $isbn = trim($_POST['isbn'] ?? '');
     $stok = intval($_POST['stok'] ?? 0);
 
     if (empty($judul)) {
         $error = "Judul buku harus diisi!";
+    } elseif (empty($category_id)) {
+        $error = "Kategori buku harus dipilih!";
     } else {
         // Gunakan prepared statement untuk keamanan
         $stmt = $conn->prepare("INSERT INTO books (category_id, judul, penulis, penerbit, tahun_terbit, isbn, stok) VALUES (?, ?, ?, ?, ?, ?, ?)");
-        $stmt->bind_param("isssssi", $category_id, $judul, $penulis, $penerbit, $tahun_terbit, $isbn, $stok);
+        $stmt->bind_param("isssisi", $category_id, $judul, $penulis, $penerbit, $tahun_terbit, $isbn, $stok);
         
         if ($stmt->execute()) {
-            header("Location: index.php");
+            header("Location: index.php?success=1");
             exit;
         } else {
             $error = "Gagal menambah buku: " . $stmt->error;
@@ -32,51 +34,11 @@ if (isset($_POST['submit'])) {
         $stmt->close();
     }
 }
+
+$pageTitle = "Tambah Buku | Perpus Smaknis";
 ?>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Buku | Perpus Smaknis</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/style.css">
-</head>
-<body>
-
-<div class="dashboard-shell">
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar-panel">
-        <div>
-
-            <div class="sidebar-brand mb-4">
-                <span class="brand-mark brand-mark-sm brand-icon">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M5 4.5C5 3.12 6.12 2 7.5 2H20v16H7.5C6.12 18 5 19.12 5 20.5V4.5Z"></path>
-                        <path d="M7.5 18H20"></path>
-                        <path d="M7.5 4H18v12H7.5"></path>
-                    </svg>
-                </span>
-
-                <div>
-                    <div class="brand-title h5 mb-0">Perpus Smaknis</div>
-                    <small class="muted-text">Sistem perpustakaan</small>
-                </div>
-            </div>
-
-            <div class="sidebar-links">
-                <a href="../index.php" class="sidebar-link">Dashboard</a>
-                <a href="../member/index.php" class="sidebar-link">Member</a>
-                <a href="index.php" class="sidebar-link active">Buku</a>
-                <a href="../loan/index.php" class="sidebar-link">Peminjaman</a>
-            </div>
-        </div>
-
-        <a href="../auth/logout.php" class="sidebar-logout">Logout</a>
-    </aside>
+<?php include '../layouts/header.php'; ?>
 
     <!-- CONTENT -->
     <main class="dashboard-content">
@@ -96,17 +58,23 @@ if (isset($_POST['submit'])) {
 
         </div>
 
-        <!-- FORM -->
-        <div class="glass-panel rounded-4 p-4">
+        <!-- NOTIF ERROR -->
+        <?php if(isset($error)): ?>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                errorAlert('<?php echo addslashes($error); ?>');
+            });
+        </script>
+        <?php endif; ?>
 
-            <?php if(isset($error)) echo "<div class='alert alert-danger border-0 mb-3'>" . htmlspecialchars($error) . "</div>"; ?>
+        <div class="glass-panel rounded-4 p-4">
 
             <form method="POST">
 
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Kategori</label>
                     <div class="d-flex gap-2">
-                        <select name="category_id" class="form-select input-float" id="categorySelect">
+                        <select name="category_id" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition" id="categorySelect">
                             <option value="">-- Pilih Kategori --</option>
                         </select>
                         <button type="button" class="btn-add-category" onclick="toggleFloatingForm()" title="Tambah Kategori">
@@ -159,17 +127,14 @@ if (isset($_POST['submit'])) {
 
     </main>
 
-</div>
+<?php include '../layouts/footer.php'; ?>
 
-<script src="../assets/js/script.js"></script>
 <script>
     // Load categories saat halaman dimuat
     document.addEventListener('DOMContentLoaded', function() {
         loadCategories();
     });
 </script>
-</body>
-</html>
 
 <!-- Floating Form Overlay -->
 <div class="floating-form-overlay" id="floatingOverlay" onclick="event.target.id === 'floatingOverlay' && toggleFloatingForm()">

@@ -1,6 +1,6 @@
 <?php
 session_start();
-include '../koneksi.php';
+include '../../config/koneksi.php';
 
 header('Content-Type: application/json');
 

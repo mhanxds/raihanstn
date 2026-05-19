@@ -28,7 +28,7 @@ if (isset($_POST['submit'])) {
     $judul = trim($_POST['judul'] ?? '');
     $penulis = trim($_POST['penulis'] ?? '');
     $penerbit = trim($_POST['penerbit'] ?? '');
-    $tahun_terbit = !empty($_POST['tahun_terbit']) ? trim($_POST['tahun_terbit']) : null;
+    $tahun_terbit = !empty($_POST['tahun_terbit']) ? intval($_POST['tahun_terbit']) : null;
     $isbn = trim($_POST['isbn'] ?? '');
     $stok = intval($_POST['stok'] ?? 0);
 
@@ -37,10 +37,10 @@ if (isset($_POST['submit'])) {
     } else {
         // Update dengan prepared statement
         $stmt = $conn->prepare("UPDATE books SET category_id = ?, judul = ?, penulis = ?, penerbit = ?, tahun_terbit = ?, isbn = ?, stok = ? WHERE id = ?");
-        $stmt->bind_param("issssiii", $category_id, $judul, $penulis, $penerbit, $tahun_terbit, $isbn, $stok, $id);
+        $stmt->bind_param("isssisii", $category_id, $judul, $penulis, $penerbit, $tahun_terbit, $isbn, $stok, $id);
         
         if ($stmt->execute()) {
-            header("Location: index.php");
+            header("Location: index.php?success=1");
             exit;
         } else {
             $error = "Gagal update buku: " . $stmt->error;
@@ -48,56 +48,11 @@ if (isset($_POST['submit'])) {
         $stmt->close();
     }
 }
+
+$pageTitle = "Edit Buku | Perpus Smaknis";
 ?>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Buku | Perpus Smaknis</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="../assets/css/style.css">
-</head>
-<body>
-
-<div class="dashboard-shell">
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar-panel">
-
-        <div>
-            <div class="sidebar-brand mb-4">
-
-                <span class="brand-mark brand-mark-sm brand-icon">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M5 4.5C5 3.12 6.12 2 7.5 2H20v16H7.5C6.12 18 5 19.12 5 20.5V4.5Z"></path>
-                        <path d="M7.5 18H20"></path>
-                        <path d="M7.5 4H18v12H7.5"></path>
-                    </svg>
-                </span>
-
-                <div>
-                    <div class="brand-title h5 mb-0">Perpus Smaknis</div>
-                    <small class="muted-text">Sistem perpustakaan</small>
-                </div>
-
-            </div>
-
-            <div class="sidebar-links">
-                <a href="../index.php" class="sidebar-link">Dashboard</a>
-                <a href="../member/index.php" class="sidebar-link">Member</a>
-                <a href="index.php" class="sidebar-link active">Buku</a>
-                <a href="../loan/index.php" class="sidebar-link">Peminjaman</a>
-            </div>
-        </div>
-
-        <a href="../auth/logout.php" class="sidebar-logout">Logout</a>
-
-    </aside>
+<?php include '../layouts/header.php'; ?>
 
     <!-- CONTENT -->
     <main class="dashboard-content">
@@ -117,16 +72,23 @@ if (isset($_POST['submit'])) {
 
         </div>
 
+        <!-- NOTIF ERROR -->
+        <?php if(isset($error)): ?>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                errorAlert('<?php echo addslashes($error); ?>');
+            });
+        </script>
+        <?php endif; ?>
+
         <!-- FORM -->
         <div class="glass-panel rounded-4 p-4">
-
-            <?php if(isset($error)) echo "<div class='alert alert-danger border-0 mb-3'>" . htmlspecialchars($error) . "</div>"; ?>
 
             <form method="POST">
 
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Kategori</label>
-                    <select name="category_id" class="form-select input-float" id="categorySelect">
+                    <select name="category_id" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition" id="categorySelect">
                         <option value="">-- Pilih Kategori --</option>
                     </select>
                 </div>
@@ -181,9 +143,8 @@ if (isset($_POST['submit'])) {
 
     </main>
 
-</div>
+<?php include '../layouts/footer.php'; ?>
 
-<script src="../assets/js/script.js"></script>
 <script>
     // Load categories dengan selectedId untuk update form
     document.addEventListener('DOMContentLoaded', function() {
@@ -191,5 +152,3 @@ if (isset($_POST['submit'])) {
         loadCategories(selectedId);
     });
 </script>
-</body>
-</html>

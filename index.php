@@ -1,93 +1,37 @@
 <?php
-session_start();
-include 'koneksi.php';
-
-if (!isset($_SESSION['login'])) {
-    header("Location: auth/login.php");
-    exit;
-}
-
-// hitung data
-$memberAktif = $conn->query("SELECT COUNT(*) as total FROM members")->fetch_assoc()['total'];
-$totalBuku = $conn->query("SELECT COUNT(*) as total FROM books")->fetch_assoc()['total'];
-$totalPinjam = $conn->query("SELECT COUNT(*) as total FROM loans WHERE status='dipinjam'")->fetch_assoc()['total'];
+session_start(); include 'config/koneksi.php';
+if(!isset($_SESSION['login'])){header("Location: auth/login.php");exit;}
+$pageTitle='Dashboard - E-Perpus'; include 'layouts/header.php';
+$memberAktif=$conn->query("SELECT COUNT(*) as total FROM members")->fetch_assoc()['total'];
+$totalBuku=$conn->query("SELECT COUNT(*) as total FROM books")->fetch_assoc()['total'];
+$sedangDipinjam=$conn->query("SELECT COUNT(*) as total FROM loans WHERE status='dipinjam'")->fetch_assoc()['total'];
+$totalPenulis=$conn->query("SELECT COUNT(*) as total FROM authors")->fetch_assoc()['total'];
 ?>
+<div class="glass-panel"><span class="school-badge">Overview</span><h1 class="page-title">Dashboard</h1><p class="muted-text" style="margin:0">Kelola perpustakaan dengan mudah dan efisien.</p></div>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dashboard - Perpus Smaknis</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-
-<div class="dashboard-shell">
-    <aside class="sidebar-panel">
-        <div>
-            <div class="sidebar-brand mb-4">
-                <span class="brand-mark brand-mark-sm brand-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" role="img" aria-label="Buku">
-                        <path d="M5 4.5C5 3.12 6.12 2 7.5 2H20v16H7.5C6.12 18 5 19.12 5 20.5V4.5Z"></path>
-                        <path d="M7.5 18H20"></path>
-                        <path d="M7.5 4H18v12H7.5"></path>
-                    </svg>
-                </span>
-                <div>
-                    <div class="brand-title h5 mb-0">Perpus Smaknis</div>
-                    <small class="muted-text">Sistem perpustakaan</small>
-                </div>
-            </div>
-
-            <div class="sidebar-section-label">Menu</div>
-            <div class="sidebar-links">
-                <a href="index.php" class="sidebar-link active">Dashboard</a>
-                <a href="member/index.php" class="sidebar-link">Member</a>
-                <a href="buku/index.php" class="sidebar-link">Buku</a>
-                <a href="loan/index.php" class="sidebar-link">Peminjaman</a>
-            </div>
-        </div>
-
-        <a href="auth/logout.php" class="sidebar-logout">Logout</a>
-    </aside>
-
-    <main class="dashboard-content">
-        <div class="glass-panel rounded-4 p-4 p-lg-4 mb-4">
-            <span class="school-badge mb-2" style="display: inline-block;">Member</span>
-            <h2 class="page-title mb-2">Dashboard</h2>
-            <p class="muted-text">Kelola perpustakaan dengan mudah dan efisien melalui sistem ini</p>
-        </div>
-
-        <div class="row g-3 mb-4">
-            <div class="col-md-4">
-                <div class="stat-card neutral-card p-3 p-lg-4">
-                    <p class="mb-1 stat-label">Anggota</p>
-                    <h2 class="display-title mb-0"><?= $memberAktif ?></h2>
-                    <small class="stat-note">Jumlah anggota</small>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="stat-card neutral-card p-3 p-lg-4">
-                    <p class="mb-1 stat-label">Buku</p>
-                    <h2 class="display-title mb-0"><?= $totalBuku ?></h2>
-                    <small class="stat-note">Total koleksi</small>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="stat-card neutral-card p-3 p-lg-4">
-                    <p class="mb-1 stat-label">Dipinjam</p>
-                    <h2 class="display-title mb-0"><?= $totalPinjam ?></h2>
-                    <small class="stat-note">Jumlah pinjaman</small>
-                </div>
-            </div>
-        </div>
-    </main>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0.75rem;margin-bottom:1rem">
+    <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(59,130,246,0.08)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+        <p class="stat-label">Total Anggota</p><div class="stat-number"><?=$memberAktif?></div><small class="stat-note">Anggota terdaftar</small>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(59,130,246,0.08)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+        <p class="stat-label">Total Buku</p><div class="stat-number"><?=$totalBuku?></div><small class="stat-note">Koleksi perpustakaan</small>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(245,158,11,0.08)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <p class="stat-label">Sedang Dipinjam</p><div class="stat-number"><?=$sedangDipinjam?></div><small class="stat-note">Peminjaman aktif</small>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(59,130,246,0.08)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></div>
+        <p class="stat-label">Total Penulis</p><div class="stat-number"><?=$totalPenulis?></div><small class="stat-note">Penulis terdaftar</small>
+    </div>
 </div>
 
-<script src="assets/js/script.js"></script>
-</body>
-</html>
+<div class="glass-panel"><h3 style="font-family:'Poppins',sans-serif;font-weight:700;font-size:0.95rem;margin:0 0 0.7rem">Akses Cepat</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0.6rem">
+    <a href="pages/member/index.php" class="quick-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Kelola Member</span></a>
+    <a href="pages/buku/index.php" class="quick-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Kelola Buku</span></a>
+    <a href="pages/loan/index.php" class="quick-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>Kelola Peminjaman</span></a>
+</div></div>
+<?php include 'layouts/footer.php';?>

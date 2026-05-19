@@ -7,6 +7,9 @@ if (!isset($_SESSION['login'])) {
     exit;
 }
 
+$pageTitle = 'Data Peminjaman | Perpus Smaknis';
+include '../layouts/header.php';
+
 // Query untuk ambil data peminjaman dengan join
 $query = "
     SELECT 
@@ -33,54 +36,8 @@ $data = $conn->query($query);
 if (!$data) {
     die("Error loading data: " . $conn->error);
 }
+$success = isset($_GET['success']) && $_GET['success'] == 1 ? true : false;
 ?>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/style.css">
-    <title>Data Peminjaman | Perpus Smaknis</title>
-</head>
-<body>
-    <div class="dashboard-shell">
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar-panel">
-        <div>
-
-            <div class="sidebar-brand mb-4">
-                <span class="brand-mark brand-mark-sm brand-icon">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M5 4.5C5 3.12 6.12 2 7.5 2H20v16H7.5C6.12 18 5 19.12 5 20.5V4.5Z"></path>
-                        <path d="M7.5 18H20"></path>
-                        <path d="M7.5 4H18v12H7.5"></path>
-                    </svg>
-                </span>
-
-                <div>
-                    <div class="brand-title h5 mb-0">Perpus Smaknis</div>
-                    <small class="muted-text">Sistem perpustakaan</small>
-                </div>
-            </div>
-
-            <div class="sidebar-section-label">Menu</div>
-            <div class="sidebar-links">
-                <a href="../index.php" class="sidebar-link">Dashboard</a>
-                <a href="../member/index.php" class="sidebar-link">Member</a>
-                <a href="../buku/index.php" class="sidebar-link">Buku</a>
-                <a href="../loan/index.php" class="sidebar-link active">Peminjaman</a>
-            </div>
-
-        </div>
-
-        <a href="../auth/logout.php" class="sidebar-logout">Logout</a>
-    </aside>
-
-    <!-- CONTENT -->
-    <main class="dashboard-content">
 
         <!-- HEADER -->
         <div class="glass-panel rounded-4 p-4 mb-4">
@@ -103,10 +60,6 @@ if (!$data) {
 
         <!-- TABLE -->
         <div class="glass-panel rounded-4 p-4">
-
-            <?php if(isset($_GET['returned']) && $_GET['returned'] == 1): ?>
-                <div class='alert alert-success border-0 mb-3'>✓ Buku berhasil dikembalikan!</div>
-            <?php endif; ?>
 
             <div class="table-responsive">
 
@@ -197,22 +150,22 @@ if (!$data) {
 
         </div>
 
-    </main>
+<?php
+if($success): ?>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        successAlert('Peminjaman berhasil disimpan!');
+    });
+</script>
+<?php endif; 
 
-</div>
+if(isset($_GET['returned']) && $_GET['returned'] == 1): ?>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        successAlert('Buku berhasil dikembalikan!');
+    });
+</script>
+<?php endif;
 
-<!-- Confirmation Modal -->
-<div class="confirm-overlay" id="confirmOverlay">
-    <div class="confirm-modal">
-        <h3 class="confirm-title">Konfirmasi</h3>
-        <p class="confirm-message" id="confirmMessage"></p>
-        <div class="confirm-actions">
-            <button class="btn btn-cancel" onclick="closeConfirmDialog()">Batal</button>
-            <button class="btn btn-confirm" id="confirmBtn" onclick="confirmAction()">Ya, Lanjutkan</button>
-        </div>
-    </div>
-</div>
-
-<script src="../assets/js/script.js"></script>
-</body>
-</html>
+include '../layouts/footer.php';
+?>
