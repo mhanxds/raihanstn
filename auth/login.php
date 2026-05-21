@@ -11,7 +11,7 @@ if(isset($_POST['login'])){
 ?>
 <!DOCTYPE html><html lang="id"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Login - E-Perpus</title>
+<title>Login - Perpustakaan</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@ if(isset($_POST['login'])){
             <div class="brand-mark brand-icon" style="width:48px;height:48px;border-radius:14px;margin:0 auto 0.75rem;">
                 <svg viewBox="0 0 24 24" style="width:22px;height:22px;"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
             </div>
-            <h1 style="font-family:'Poppins',sans-serif;font-weight:800;font-size:1.35rem;margin:0 0 0.15rem;color:var(--text)">E-Perpus</h1>
+            <h1 style="font-family:'Poppins',sans-serif;font-weight:800;font-size:1.35rem;margin:0 0 0.15rem;color:var(--text)">Perpustakaan</h1>
             <p class="muted-text" style="margin:0;font-size:0.78rem;">Masuk ke sistem perpustakaan</p>
         </div>
         <?php if(isset($error)):?><script>document.addEventListener('DOMContentLoaded',function(){errorAlert('<?=addslashes($error)?>')});</script><?php endif;?>

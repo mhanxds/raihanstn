@@ -23,7 +23,7 @@ if(isset($_POST['submit'])){
         }else{$error="Gagal: ".$stmt->error;}$stmt->close();
     }
 }
-$pageTitle="Edit Peminjaman | E-Perpus"; include '../../layouts/header.php';
+$pageTitle="Edit Peminjaman | Perpustakaan"; include '../../layouts/header.php';
 ?>
 <div class="glass-panel"><span class="school-badge">Peminjaman</span><h1 class="page-title">Edit Peminjaman</h1><p class="muted-text" style="margin:0">Ubah status atau jatuh tempo.</p></div>
 <?php if(isset($error)):?><script>document.addEventListener('DOMContentLoaded',function(){errorAlert('<?=addslashes($error)?>')});</script><?php endif;?>

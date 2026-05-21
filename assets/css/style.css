@@ -13,9 +13,9 @@ input[type=number] {
 
 /* ── LIGHT MODE ── */
 :root {
-    --primary: #3b82f6;
-    --primary-dark: #2563eb;
-    --primary-light: #60a5fa;
+    --primary: #1a1a1a;
+    --primary-dark: #000000;
+    --primary-light: #4a4a4a;
     --surface: #fff;
     --surface-alt: #f8fafc;
     --page-bg: #fff;
@@ -26,28 +26,28 @@ input[type=number] {
     --sidebar-bg: #fff;
     --input-bg: #f8fafc;
     --input-border: #cbd5e1;
-    --input-focus: #3b82f6;
-    --hover-row: rgba(59, 130, 246, 0.03);
+    --input-focus: #1a1a1a;
+    --hover-row: rgba(26, 26, 26, 0.03);
 }
 
 /* ── DARK MODE ── */
 [data-theme="dark"] {
-    --surface: #1a1f2e;
-    --surface-alt: #212738;
-    --page-bg: #111827;
-    --border: #2d3548;
+    --surface: #1a1a1a;
+    --surface-alt: #242424;
+    --page-bg: #0a0a0a;
+    --border: #333333;
     --text: #e2e8f0;
     --muted: #94a3b8;
-    --card-bg: #1a1f2e;
-    --sidebar-bg: #151a27;
-    --input-bg: #212738;
-    --input-border: #374151;
-    --input-focus: #60a5fa;
-    --hover-row: rgba(59, 130, 246, 0.06);
+    --card-bg: #1a1a1a;
+    --sidebar-bg: #0f0f0f;
+    --input-bg: #242424;
+    --input-border: #3a3a3a;
+    --input-focus: #4a4a4a;
+    --hover-row: rgba(26, 26, 26, 0.08);
 }
 
 [data-theme="dark"] .brand-mark {
-    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4)
+    box-shadow: 0 4px 16px rgba(26, 26, 26, 0.6)
 }
 
 [data-theme="dark"] .glass-panel {
@@ -96,7 +96,7 @@ input[type=number] {
 }
 
 [data-theme="dark"] .data-table thead {
-    background: rgba(59, 130, 246, 0.05)
+    background: rgba(26, 26, 26, 0.08)
 }
 
 [data-theme="dark"] .data-table tbody td {
@@ -135,7 +135,7 @@ input[type=number] {
 }
 
 [data-theme="dark"] .sidebar-link:hover {
-    background: rgba(59, 130, 246, 0.08)
+    background: rgba(26, 26, 26, 0.12)
 }
 
 [data-theme="dark"] .book-row-card {
@@ -200,7 +200,7 @@ a {
     align-items: center;
     border-radius: 6px;
     padding: 0.25rem 0.6rem;
-    background: rgba(59, 130, 246, 0.08);
+    background: rgba(26, 26, 26, 0.08);
     color: var(--primary);
     font-weight: 700;
     font-size: 0.68rem;
@@ -216,10 +216,10 @@ a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    background: linear-gradient(135deg, #1a1a1a, #000000);
     color: #fff;
     flex-shrink: 0;
-    box-shadow: 0 3px 10px rgba(59, 130, 246, 0.3)
+    box-shadow: 0 3px 10px rgba(26, 26, 26, 0.4)
 }
 
 .brand-icon svg {
@@ -244,14 +244,14 @@ a {
 
 .stat-card:hover {
     border-color: var(--primary);
-    background: rgba(59, 130, 246, 0.025);
-    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.1);
+    background: rgba(26, 26, 26, 0.025);
+    box-shadow: 0 8px 24px rgba(26, 26, 26, 0.1);
     transform: translateY(-2px)
 }
 
 [data-theme="dark"] .stat-card:hover {
-    background: rgba(59, 130, 246, 0.06);
-    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.15)
+    background: rgba(26, 26, 26, 0.08);
+    box-shadow: 0 8px 24px rgba(26, 26, 26, 0.2)
 }
 
 .stat-label {
@@ -358,7 +358,7 @@ a {
 }
 
 .sidebar-link:hover {
-    background: rgba(59, 130, 246, 0.05);
+    background: rgba(26, 26, 26, 0.05);
     color: var(--primary)
 }
 
@@ -368,9 +368,9 @@ a {
 }
 
 .sidebar-link.active {
-    background: rgba(59, 130, 246, 0.07);
+    background: rgba(26, 26, 26, 0.08);
     color: var(--primary);
-    border-color: rgba(59, 130, 246, 0.12);
+    border-color: rgba(26, 26, 26, 0.15);
     font-weight: 600
 }
 
@@ -402,7 +402,7 @@ a {
 
 .btn-school:hover {
     background: var(--primary-dark);
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+    box-shadow: 0 4px 12px rgba(26, 26, 26, 0.3);
     color: #fff
 }
 
@@ -439,7 +439,7 @@ a {
 }
 
 .btn-icon-blue {
-    background: rgba(59, 130, 246, 0.07);
+    background: rgba(26, 26, 26, 0.08);
     color: var(--primary)
 }
 
@@ -475,7 +475,7 @@ a {
 }
 
 .data-table thead {
-    background: rgba(59, 130, 246, 0.03)
+    background: rgba(26, 26, 26, 0.03)
 }
 
 .data-table thead th {
@@ -531,9 +531,9 @@ a {
 }
 
 .badge-info {
-    background: rgba(59, 130, 246, 0.08);
-    color: #3b82f6;
-    border: 1px solid rgba(59, 130, 246, 0.15)
+    background: rgba(26, 26, 26, 0.08);
+    color: #1a1a1a;
+    border: 1px solid rgba(26, 26, 26, 0.15)
 }
 
 .badge-success {
@@ -600,7 +600,7 @@ a {
 .form-input:focus,
 .form-select:focus {
     border-color: var(--input-focus);
-    box-shadow: 0 0 0 3.5px rgba(59, 130, 246, 0.1);
+    box-shadow: 0 0 0 3.5px rgba(26, 26, 26, 0.1);
     background: var(--surface);
 }
 
@@ -635,7 +635,7 @@ a {
 
 .form-select:focus {
     border-color: var(--input-focus);
-    box-shadow: 0 0 0 3.5px rgba(59, 130, 246, 0.1);
+    box-shadow: 0 0 0 3.5px rgba(26, 26, 26, 0.1);
     background: var(--surface);
 }
 
@@ -698,7 +698,7 @@ input[type="date"].form-input:focus::-webkit-calendar-picker-indicator {
 .input-group:focus-within .input-group-icon {
     border-color: var(--input-focus);
     color: var(--primary);
-    background: rgba(59, 130, 246, 0.04)
+    background: rgba(26, 26, 26, 0.05)
 }
 
 /* Form section divider */
@@ -876,7 +876,7 @@ input[type="date"].form-input:focus::-webkit-calendar-picker-indicator {
 .floating-form input:focus,
 .floating-form textarea:focus {
     border-color: var(--input-focus);
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.08);
+    box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.08);
     background: var(--surface)
 }
 
@@ -1067,7 +1067,7 @@ input[type="date"].form-input:focus::-webkit-calendar-picker-indicator {
 
 .quick-link:hover {
     border-color: var(--primary);
-    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.06)
+    box-shadow: 0 2px 8px rgba(26, 26, 26, 0.08)
 }
 
 .quick-link span {

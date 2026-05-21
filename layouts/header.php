@@ -9,7 +9,7 @@ $userInitial = strtoupper(substr($userName, 0, 1));
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= $pageTitle ?? 'E-Perpus' ?></title>
+    <title><?= $pageTitle ?? 'Perpustakaan' ?></title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +30,7 @@ $userInitial = strtoupper(substr($userName, 0, 1));
                 <span class="brand-mark brand-icon">
                     <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
                 </span>
-                <div class="brand-name">E-Perpus</div>
+                <div class="brand-name">Perpustakaan</div>
             </div>
 
             <div class="sidebar-section-label">Overview</div>
@@ -66,6 +66,14 @@ $userInitial = strtoupper(substr($userName, 0, 1));
                 <a href="<?= $rootPath ?>pages/loan/index.php" class="sidebar-link <?= strpos($_SERVER['PHP_SELF'],'/loan/')!==false?'active':'' ?>">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                     Peminjaman
+                </a>
+            </div>
+
+            <div class="sidebar-section-label">Keuangan</div>
+            <div class="sidebar-links" style="margin-bottom:1rem;">
+                <a href="<?= $rootPath ?>pages/denda/index.php" class="sidebar-link <?= strpos($_SERVER['PHP_SELF'],'/denda/')!==false?'active':'' ?>">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><path d="M12 1v6m0 6v6"/><path d="M4.22 4.22l4.24 4.24m2.08 2.08l4.24 4.24M1 12h6m6 0h6"/><path d="M4.22 19.78l4.24-4.24m2.08-2.08l4.24-4.24"/></svg>
+                    Kelola Denda
                 </a>
             </div>
 

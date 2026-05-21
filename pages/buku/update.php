@@ -15,7 +15,7 @@ if(isset($_POST['submit'])){
         $stmt->bind_param("iiisisii",$category_id,$author_id,$publisher_id,$judul,$tahun_terbit,$isbn,$stok,$id);
         if($stmt->execute()){header("Location: index.php?success=1");exit;}else{$error="Gagal: ".$stmt->error;}$stmt->close();}
 }
-$pageTitle="Edit Buku | E-Perpus"; include '../../layouts/header.php';
+$pageTitle="Edit Buku | Perpustakaan"; include '../../layouts/header.php';
 $authors=$conn->query("SELECT id,nama FROM authors ORDER BY nama");
 $publishers=$conn->query("SELECT id,nama FROM publishers ORDER BY nama");
 ?>

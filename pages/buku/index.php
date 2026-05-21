@@ -1,7 +1,7 @@
 <?php
 session_start(); include '../../config/koneksi.php';
 if(!isset($_SESSION['login'])){header("Location: ../../auth/login.php");exit;}
-$pageTitle='Data Buku | E-Perpus'; include '../../layouts/header.php';
+$pageTitle='Data Buku | Perpustakaan'; include '../../layouts/header.php';
 $data=$conn->query("SELECT b.*, c.nama AS kategori, a.nama AS penulis, p.nama AS penerbit FROM books b LEFT JOIN categories c ON b.category_id=c.id LEFT JOIN authors a ON b.author_id=a.id LEFT JOIN publishers p ON b.publisher_id=p.id ORDER BY b.id DESC");
 $success=isset($_GET['success'])&&$_GET['success']==1;
 ?>

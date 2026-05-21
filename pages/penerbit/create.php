@@ -7,7 +7,7 @@ if(isset($_POST['submit'])){
     else{$stmt=$conn->prepare("INSERT INTO publishers (nama) VALUES (?)");$stmt->bind_param("s",$nama);
         if($stmt->execute()){header("Location: index.php?success=1");exit;}else{$error="Gagal: ".$stmt->error;}$stmt->close();}
 }
-$pageTitle="Tambah Penerbit | E-Perpus"; include '../../layouts/header.php';
+$pageTitle="Tambah Penerbit | Perpustakaan"; include '../../layouts/header.php';
 ?>
 <div class="glass-panel"><span class="school-badge">Penerbit</span><h1 class="page-title">Tambah Penerbit</h1><p class="muted-text" style="margin:0">Daftarkan penerbit baru.</p></div>
 <?php if(isset($error)):?><script>document.addEventListener('DOMContentLoaded',function(){errorAlert('<?=addslashes($error)?>')});</script><?php endif;?>

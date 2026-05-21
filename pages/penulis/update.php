@@ -10,7 +10,7 @@ if(isset($_POST['submit'])){
     else{$stmt=$conn->prepare("UPDATE authors SET nama=? WHERE id=?");$stmt->bind_param("si",$nama,$id);
         if($stmt->execute()){header("Location: index.php?success=1");exit;}else{$error="Gagal: ".$stmt->error;}$stmt->close();}
 }
-$pageTitle="Edit Penulis | E-Perpus"; include '../../layouts/header.php';
+$pageTitle="Edit Penulis | Perpustakaan"; include '../../layouts/header.php';
 ?>
 <div class="glass-panel"><span class="school-badge">Penulis</span><h1 class="page-title">Edit Penulis</h1><p class="muted-text" style="margin:0">Ubah data penulis.</p></div>
 <?php if(isset($error)):?><script>document.addEventListener('DOMContentLoaded',function(){errorAlert('<?=addslashes($error)?>')});</script><?php endif;?>

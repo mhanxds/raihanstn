@@ -82,3 +82,10 @@ INSERT INTO categories (nama, deskripsi) VALUES
 ('Pelajaran', 'Buku-buku pelajaran sekolah'),
 ('Referensi', 'Buku-buku referensi umum'),
 ('Anak-Anak', 'Buku-buku untuk anak-anak');
+
+
+ALTER TABLE loans DROP FOREIGN KEY loans_ibfk_2;
+ALTER TABLE loans DROP COLUMN user_id;
+SELECT * FROM fines;
+
+DESC fines;

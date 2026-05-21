@@ -1,7 +1,7 @@
 <?php
 session_start(); include '../../config/koneksi.php';
 if(!isset($_SESSION['login'])){header("Location: ../../auth/login.php");exit;}
-$pageTitle='Data Penulis | E-Perpus'; include '../../layouts/header.php';
+$pageTitle='Data Penulis | Perpustakaan'; include '../../layouts/header.php';
 $data=$conn->query("SELECT a.*, (SELECT COUNT(*) FROM books WHERE author_id=a.id) as total_buku FROM authors a ORDER BY a.id DESC");
 $success=isset($_GET['success'])&&$_GET['success']==1;
 ?>

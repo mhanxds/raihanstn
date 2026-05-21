@@ -12,7 +12,7 @@ if(isset($_POST['submit'])){
         $stmt->bind_param("iiisisi",$category_id,$author_id,$publisher_id,$judul,$tahun_terbit,$isbn,$stok);
         if($stmt->execute()){header("Location: index.php?success=1");exit;}else{$error="Gagal: ".$stmt->error;}$stmt->close();}
 }
-$pageTitle="Tambah Buku | E-Perpus"; include '../../layouts/header.php';
+$pageTitle="Tambah Buku | Perpustakaan"; include '../../layouts/header.php';
 $authors=$conn->query("SELECT id,nama FROM authors ORDER BY nama");
 $publishers=$conn->query("SELECT id,nama FROM publishers ORDER BY nama");
 ?>

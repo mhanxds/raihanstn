@@ -1,7 +1,7 @@
 <?php
 session_start(); include '../../config/koneksi.php';
 if(!isset($_SESSION['login'])){header("Location: ../../auth/login.php");exit;}
-$pageTitle='Data Peminjaman | E-Perpus'; include '../../layouts/header.php';
+$pageTitle='Data Peminjaman | Perpustakaan'; include '../../layouts/header.php';
 
 // Group loans
 $query="SELECT l.id, m.nama as member_nama, l.tanggal_pinjam, l.tanggal_jatuh_tempo, l.tanggal_kembali, l.status
